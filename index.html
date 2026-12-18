@@ -1,0 +1,750 @@
+  <!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Christian Bible Verses</title>
+
+<style>
+html, body{
+    margin:0;
+    padding:0;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    background:#000000;
+    font-family:Tahoma, Arial, sans-serif;
+    touch-action: none;
+    overscroll-behavior: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+#sphere{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100vw;
+    height:100vh;
+    overflow:hidden;
+    pointer-events: none;
+    contain: strict;
+}
+
+/* Full-width GPU-composited colored bar */
+.sphereRow{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100vw;
+    white-space:nowrap;
+    will-change: transform;
+    backface-visibility: hidden;
+}
+
+/* Inner container providing safe 16px left/right margins */
+.sphereTrack{
+    position:relative;
+    width:calc(100vw - 32px);
+    height:100%;
+    margin:0 16px;
+}
+
+/* Harmonious jewel-toned text box holding glowing spectral text/glyphs */
+.sphereText{
+    position:absolute;
+    top:50%;
+    padding:1px 10px;
+    font-weight:bold;
+    letter-spacing:1.2px;
+    max-width:100%;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    text-shadow: 0 0 7px currentColor;
+}
+
+/* 7.83 Hz upward white photonic shimmer overlay */
+#schumannFlash {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: #FFFFFF;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 40;
+    will-change: opacity;
+}
+
+#progToast {
+    position: fixed;
+    top: 20px;
+    right: 24px;
+    background: rgba(0, 0, 0, 0.88);
+    color: #ffffff;
+    border: 1.5px solid rgba(255, 255, 255, 0.45);
+    padding: 12px 24px;
+    border-radius: 24px;
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    text-shadow: 0 0 8px currentColor;
+    white-space: nowrap;
+}
+
+
+</style>
+</head>
+
+<body>
+
+<div id="sphere"></div>
+
+<div id="schumannFlash"></div>
+<div id="progToast"></div>
+
+<script>
+// ======================================
+// 1. YOUR CUSTOM TEXT / AFFIRMATIONS
+// ======================================
+const numbers = ["Father, in the name of the Lord Jesus Christ,","thank You for repairing any and all damage that may have been done to me and","those in my prayer by any and every attack, energy, or weapon formed or","employed against us by the kingdom of darkness.","I thank You, God, that NO WEAPON formed against us shall prosper.","Thank You, Father, that where sin abounds, grace does MUCH MORE abound.","And because You are for us, NO ONE can be against us.","NO ONE can separate us from Your love.","And You have not given us a spirit of fear, but of power, love, and a sound mind.","Heavenly Father, I thank You that according to Your word, we, Your people,","have been translated out of the kingdom of darkness into the Kingdom of Jesus Christ.","Thank You, Father God, that You are the Lord, our Healer.","Heavenly Father, I praise You and thank You for the benefits and blessings that You load us with daily,","and for surrounding us with songs of deliverance.","Thank You that we are new creations in Jesus Christ,","that old things have passed away, and all things have become new.","I thank You, God, that You are our shield, our glory, and the Lifter of our heads.","Thank You that You ride as King of the flood.","Thank You for surrounding us with favor as with a shield, and with songs of deliverance.","We are no longer subject to the beggarly elements.","Thank You for arising as Yeshua HaMashiach with healing in Your wings,","touching and transforming every cell in our bodies and the Divine DNA download,","with its flawless replication, evaporating and eliminating all poisons and","toxins in us, thereby nullifying their effect from our entire beings.","Destroy, by Your glory and power, every engineered or natural free radical, pathogen, prion, and parasite,","making us every whit whole according to Your original Divine Design.","For by the stripes of Jesus and the power of Your Word, we are healed.","Thank You for reversing all injury done to our physical and energetic bodies,","our spirits, our souls, our lives, our finances, our families, our friends,","our testimonies, our relationships, our churches, our nations, and our destinies, in Jesus’ mighty name,","so that we are even better than before.","Thank You, Father, that You have made us more than conquerors through Jesus Christ.","For we are seated with Christ in heavenly places,","and Christ in us is SO MUCH greater than he who is in the world.","Thank You for bearing us up above the waves of the floods of ungodliness and evil,","just as You did for Noah and his family.","Because You are doing a new thing in the earth, no purpose of Yours can be thwarted.","No purpose of Yours in the earth can be thwarted.","Thank You that the woman is nourished in the wilderness for a season,","and that the earth helps the woman by swallowing the flood."];
+   
+     
+
+
+// ======================================
+// 2. FONT / LIGHT-LANGUAGE MODES (ARROW UP/DOWN OR SWIPE UP/DOWN)
+// ======================================
+let currentFontModeIndex = 1; // 0 = Metatronic, 1 = Sacred Geometry, 2 = Standard Readable Text
+
+const fontModes = [
+    {
+        name: "1. Metatronic Light-Language",
+        fontFamily: "'Segoe UI Symbol', 'Apple Symbols', 'Noto Sans Symbols 2', Tahoma, sans-serif",
+        letterSpacing: "0.5px",
+        fontScale: 0.78,
+        map: {
+            A: "⍙", B: "⏣", C: "⊏", D: "⟐", E: "⫿", F: "⊩", G: "⎆",
+            H: "⫲", I: "⏐", J: "⏌", K: "⋊", L: "⏋", M: "⩔", N: "⩘",
+            O: "◎", P: "⍁", Q: "⍟", R: "⍾", S: "⩗", T: "⏉", U: "⨆",
+            V: "⩒", W: "⩖", X: "⨉", Y: "⩚", Z: "⩛",
+            "0": "◉", "1": "∣", "2": "⫯", "3": "⫰", "4": "⊞",
+            "5": "⧆", "6": "⎊", "7": "⎉", "8": "⧇", "9": "⎋"
+        }
+    },
+    {
+        name: "2. Sacred Geometry Cipher",
+        fontFamily: "'Segoe UI Symbol', 'Apple Symbols', 'Noto Sans Symbols 2', Tahoma, sans-serif",
+        letterSpacing: "0.5px",
+        fontScale: 0.78,
+        map: {
+            A: "△", B: "◈", C: "☾", D: "▷", E: "☰", F: "⚯", G: "⍟",
+            H: "⧓", I: "⏐", J: "⟓", K: "⧖", L: "◺", M: "⧊", N: "⟠",
+            O: "❂", P: "◰", Q: "◉", R: "⟞", S: "∽", T: "⊤", U: "⊔",
+            V: "▽", W: "⧍", X: "❖", Y: "⩣", Z: "⧋",
+            "0": "○", "1": "│", "2": "Ⅱ", "3": "Ⅲ", "4": "✛",
+            "5": "⬠", "6": "⬡", "7": "✦", "8": "∞", "9": "✺"
+        }
+    },
+    {
+        name: "3. Standard Readable Text",
+        fontFamily: "Tahoma, Arial, sans-serif",
+        letterSpacing: "0.5px",
+        fontScale: 1.0,
+        map: null
+    }
+];
+
+function formatDisplayText(str) {
+    const mode = fontModes[currentFontModeIndex];
+    if (!mode.map) return str;
+    return str.toUpperCase().split("").map(ch => mode.map[ch] || ch).join("");
+}
+
+function cycleFontMode(delta) {
+    currentFontModeIndex = (currentFontModeIndex + delta + fontModes.length) % fontModes.length;
+    sphereItems.forEach(item => { item.dirty = true; });
+    renderSphereGPU();
+}
+
+// ======================================
+// 3. 12 UPLIFTING MULTI-SPECTRUM PROGRAMS + HARMONIOUS COLORED TEXT BOXES
+// ======================================
+const defaultProgramSeconds = 124.121212;
+
+const programs = [
+    // 1. Life Celebration (7-color rainbow bars + Deep Cosmic-Indigo text box + Gold/Cyan/White/Mint/Rose text)
+    {
+        name: "1. Life Celebration",
+        duration: 124.121212,
+        bg: "#000000",
+        barColors: ["#D50000", "#FF6D00", "#FFD600", "#00C853", "#00B8D4", "#2962FF", "#AA00FF"],
+        textBgColor: "#1D0070",
+        textColors: ["#FFFF00", "#00FFFF", "#FFFFFF", "#69F0AE", "#FF80AB"]
+    },
+    // 2. Solar Joy (Sunlit orange/gold bars + Rich Royal-Sapphire text box + Radiant Yellow/White/Aqua/Cream text)
+    {
+        name: "2. Solar Joy",
+        duration: 124.121212,
+        bg: "#000000",
+        barColors: ["#FF3D00", "#FF6D00", "#FF9100", "#FFC400", "#FFEA00", "#FF9100", "#FF6D00"],
+        textBgColor: "#0033B3",
+        textColors: ["#FFFF00", "#FFFFFF", "#84FFFF", "#FFF9C4", "#FFE57F"]
+    },
+  
+    // 4. Tropical Paradise (Turquoise, lime & gold bars + Deep Ocean-Cobalt text box + Lemon/Cyan/White/Mint text)
+    {
+        name: "4. Tropical Paradise",
+        duration: 124.121212,
+        bg: "#000000",
+        barColors: ["#00BFA5", "#00E5FF", "#64DD17", "#FFD600", "#00B8D4", "#1DE9B6"],
+        textBgColor: "#0A2480",
+        textColors: ["#FFFF00", "#84FFFF", "#FFFFFF", "#CCFF90", "#FFE57F"]
+    },
+   
+  
+ 
+    // 9. Sacred Sunset (Magenta, sunset-orange & gold bars + Deep Royal-Indigo text box + Lemon/Pink/White/Cyan text)
+    {
+        name: "9. Sacred Sunset",
+        duration: 124.121212,
+        bg: "#000000",
+        barColors: ["#D500F9", "#EC407A", "#FF3D00", "#FF9100", "#FFC400", "#8E24AA"],
+        textBgColor: "#1A1480",
+        textColors: ["#FFFF8D", "#FF80AB", "#FFFFFF", "#84FFFF", "#FFE082"]
+    },
+   
+   
+    // 12. Nirvana Bliss (Gold, cyan, magenta, emerald & indigo prism bars + Deep Imperial-Violet text box + White/Gold/Cyan/Orchid/Mint text)
+    {
+        name: "12. Nirvana Bliss",
+        duration: 124.121212,
+        bg: "#000000",
+        barColors: ["#FFD600", "#00E5FF", "#D500F9", "#00E676", "#304FFE", "#FF4081", "#00BFA5"],
+        textBgColor: "#2B007A",
+        textColors: ["#FFFFFF", "#FFFF00", "#84FFFF", "#EA80FC", "#B9F6CA"]
+    }
+];
+
+// ======================================
+// 4. FIXED 24px / 36px PROPORTIONS & GPU DOM POOLING
+// ======================================
+const dnaStepFactors = [0.0, 0.25, 0.5, 0.75, 1.0, 0.75, 0.5, 0.25];
+
+let rowHeight = 36;
+let fontSize = 24;
+let levelCount = 33;
+
+let sphereItems = [];
+let sequenceDirection = 1;
+
+let phase = Math.PI;
+let currentProgramIndex = 0;
+let programRemainingSeconds = 0;
+let timerPaused = false;
+
+let colorIndex = 0;
+let barToggleIndex = 0;
+let stepCounter = 0;
+let previousDirection = -1;
+let lastFrameTime = 0;
+
+// 7.83 Hz SCHUMANN PULSE & WHITE FLASH SETTINGS
+const schumannHz = 7.83;
+const pulseDepth = 0.1277139208173691;
+const flashPeak = 0;
+
+const sphereContainer = document.getElementById("sphere");
+const flashEl = document.getElementById("schumannFlash");
+const domPool = [];
+
+function getPooledNode() {
+    if (domPool.length > 0) {
+        const node = domPool.pop();
+        node.row.style.display = "block";
+        return node;
+    }
+    const row = document.createElement("div");
+    row.className = "sphereRow";
+
+    const track = document.createElement("div");
+    track.className = "sphereTrack";
+
+    const span = document.createElement("span");
+    span.className = "sphereText";
+
+    track.appendChild(span);
+    row.appendChild(track);
+    sphereContainer.appendChild(row);
+
+    return { row, span };
+}
+
+function releasePooledNode(node) {
+    if (!node) return;
+    node.row.style.display = "none";
+    domPool.push(node);
+}
+
+
+function updateResponsiveSizing() {
+    rowHeight = Math.max(22, Math.min(36, Math.round(window.innerHeight / 25)));
+    fontSize = Math.min(24, Math.round(rowHeight * (24 / 36)));
+    levelCount = Math.ceil(window.innerHeight / rowHeight) + 2;
+    sphereItems.forEach(item => { item.dirty = true; });
+}
+
+updateResponsiveSizing();
+window.addEventListener("resize", updateResponsiveSizing);
+
+let toastTimeout = null;
+
+function showProgramToast(label) {
+    const toast = document.getElementById("progToast");
+    if (!toast) return;
+    const prog = programs[currentProgramIndex];
+    toast.style.color = prog.textColors[0] || "#ffffff";
+    toast.style.borderColor = prog.barColors[0] || "rgba(255,255,255,0.45)";
+    toast.textContent = label || (prog.name + (timerPaused ? " [LOCKED]" : " [AUTO]"));
+    toast.style.opacity = "1";
+
+    clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => {
+        toast.style.opacity = "0";
+    }, 1500);
+}
+
+function applyProgram(index) {
+    currentProgramIndex = (index + programs.length) % programs.length;
+    const prog = programs[currentProgramIndex];
+
+    programRemainingSeconds = prog.duration || defaultProgramSeconds;
+    document.body.style.backgroundColor = prog.bg;
+
+    sphereItems.forEach((item, idx) => {
+        item.barColor = prog.barColors[idx % prog.barColors.length];
+        item.textColor = prog.textColors[idx % prog.textColors.length];
+        item.dirty = true;
+    });
+}
+
+function nextIndex(i){ return (i + 1) % numbers.length; }
+function prevIndex(i){ return (i - 1 + numbers.length) % numbers.length; }
+function advanceIndex(i){ return sequenceDirection > 0 ? nextIndex(i) : prevIndex(i); }
+
+function createTopItem(){
+    let newIndex = sphereItems.length === 0 ? 0 : advanceIndex(sphereItems[0].index);
+    const prog = programs[currentProgramIndex];
+
+    const barColor = prog.barColors[barToggleIndex % prog.barColors.length];
+    const textColor = prog.textColors[colorIndex % prog.textColors.length];
+    const dnaFactor = dnaStepFactors[stepCounter % dnaStepFactors.length];
+
+    colorIndex++;
+    barToggleIndex++;
+    stepCounter++;
+
+    sphereItems.unshift({
+        index: newIndex,
+        value: String(numbers[newIndex]),
+        barColor: barColor,
+        textColor: textColor,
+        dnaFactor: dnaFactor,
+        level: 0,
+        node: getPooledNode(),
+        dirty: true
+    });
+}
+
+function renderSphereGPU(){
+    const prog = programs[currentProgramIndex];
+    const activeFont = fontModes[currentFontModeIndex];
+    const scaledFontSize = Math.round(fontSize * (activeFont.fontScale || 1.0));
+
+    for (let i = 0; i < sphereItems.length; i++) {
+        const item = sphereItems[i];
+        const { row, span } = item.node;
+
+        if (item.dirty) {
+            row.style.backgroundColor = item.barColor;
+            row.style.height = rowHeight + "px";
+
+            span.style.backgroundColor = prog.textBgColor;
+            span.style.color = item.textColor;
+            span.style.fontSize = scaledFontSize + "px";
+            span.style.fontFamily = activeFont.fontFamily;
+            span.style.letterSpacing = activeFont.letterSpacing;
+            span.textContent = formatDisplayText(item.value);
+
+            const pct = item.dnaFactor * 100;
+            span.style.left = pct + "%";
+            span.style.transform = "translate3d(-" + pct + "%, -50%, 0)";
+
+            item.dirty = false;
+        }
+
+        const y = -rowHeight / 2 + item.level * rowHeight;
+        row.style.transform = "translate3d(0, " + y + "px, 0)";
+    }
+}
+
+function moveForward(step){
+    for (let i = 0; i < sphereItems.length; i++) {
+        sphereItems[i].level += step;
+    }
+    while (sphereItems.length > 0 && sphereItems[sphereItems.length - 1].level >= levelCount) {
+        const removed = sphereItems.pop();
+        releasePooledNode(removed.node);
+    }
+    if(sphereItems.length === 0 || sphereItems[0].level >= 1){
+        createTopItem();
+    }
+}
+
+function moveBackward(step){
+    for (let i = 0; i < sphereItems.length; i++) {
+        sphereItems[i].level -= step;
+    }
+    while (sphereItems.length > 0 && sphereItems[0].level < 0) {
+        const removed = sphereItems.shift();
+        releasePooledNode(removed.node);
+    }
+    if(sphereItems.length === 0 || sphereItems[sphereItems.length - 1].level <= levelCount - 2){
+        const prog = programs[currentProgramIndex];
+        const newIndex = sphereItems.length === 0 ? 0 : advanceIndex(sphereItems[sphereItems.length - 1].index);
+
+        const barColor = prog.barColors[barToggleIndex % prog.barColors.length];
+        const textColor = prog.textColors[colorIndex % prog.textColors.length];
+        const dnaFactor = dnaStepFactors[stepCounter % dnaStepFactors.length];
+
+        colorIndex++;
+        barToggleIndex++;
+        stepCounter++;
+
+        sphereItems.push({
+            index: newIndex,
+            value: String(numbers[newIndex]),
+            barColor: barColor,
+            textColor: textColor,
+            dnaFactor: dnaFactor,
+            level: levelCount - 1,
+            node: getPooledNode(),
+            dirty: true
+        });
+    }
+}
+// ======================================
+// 528 Hz + OPTIONAL ISOCHRONIC PULSE AUDIO ENGINE
+// ======================================
+let audioCtx = null;
+let carrierOsc = null;
+let pulseGain = null;
+let lfoOsc = null;
+let lfoDepthGain = null;
+let masterGain = null;
+let isAudioPlaying = false;
+
+
+  const carrierHz = 7.83; 
+//const isochronicHz = 1.6180339887;    // Set to 0 for steady continuous 528 Hz tone; set > 0 (e.g., 7.83) for isochronic pulse
+const isochronicHz =  0;
+const isochronicDepth = 0.9; // Pulse depth from 0.0 to 1.0 (0.85 = deep rhythmic pulse, 0.5 = gentle shimmer)
+const audioVolume = 0.9;     // Master volume (0.05 = soft, 0.15 = louder)
+
+function initAudio528() {
+    if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
+        const now = audioCtx.currentTime;
+
+        // 1. Main 528 Hz sine carrier
+        carrierOsc = audioCtx.createOscillator();
+        carrierOsc.type = "sine";
+        carrierOsc.frequency.setValueAtTime(carrierHz, now);
+
+        // 2. Isochronic pulse modulation stage
+        pulseGain = audioCtx.createGain();
+
+        if (isochronicHz > 0) {
+            // Oscillates smoothly around a center gain so volume pulses cleanly at isochronicHz
+            const centerLevel = 1.0 - (isochronicDepth * 0.5);
+            pulseGain.gain.setValueAtTime(centerLevel, now);
+
+            lfoOsc = audioCtx.createOscillator();
+            lfoOsc.type = "sine";
+            lfoOsc.frequency.setValueAtTime(isochronicHz, now);
+
+            lfoDepthGain = audioCtx.createGain();
+            lfoDepthGain.gain.setValueAtTime(isochronicDepth * 0.5, now);
+
+            lfoOsc.connect(lfoDepthGain);
+            lfoDepthGain.connect(pulseGain.gain);
+            lfoOsc.start();
+        } else {
+            // isochronicHz === 0 -> Flat unity gain (1.0) for steady, continuous 528 Hz tone
+            pulseGain.gain.setValueAtTime(1.0, now);
+        }
+
+        // 3. Master volume & smooth fade-in/fade-out stage
+        masterGain = audioCtx.createGain();
+        masterGain.gain.setValueAtTime(0.0001, now);
+
+        carrierOsc.connect(pulseGain);
+        pulseGain.connect(masterGain);
+        masterGain.connect(audioCtx.destination);
+        carrierOsc.start();
+    }
+}
+
+async function setAudioState(shouldPlay, showToast = true) {
+    initAudio528();
+
+    if (audioCtx.state === "suspended") {
+        try {
+            await audioCtx.resume();
+        } catch (e) {
+            return false;
+        }
+    }
+
+    if (audioCtx.state !== "running") {
+        return false;
+    }
+
+    const now = audioCtx.currentTime;
+    masterGain.gain.cancelScheduledValues(now);
+
+    if (shouldPlay) {
+        masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
+        masterGain.gain.exponentialRampToValueAtTime(audioVolume, now + 0.5);
+        isAudioPlaying = true;
+        if (showToast) showProgramToast("AUDIO: ON");
+    } else {
+        masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
+        masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.5);
+        isAudioPlaying = false;
+        if (showToast) showProgramToast("AUDIO: OFF");
+    }
+    return true;
+}
+
+function toggleAudio528() {
+    setAudioState(!isAudioPlaying, true);
+}
+
+// Auto-unlock fallback: if browser blocks sound on load, starts automatically on your very first tap/key
+let userManuallyMuted = false;
+
+function unlockAutoAudio() {
+    if (!isAudioPlaying && !userManuallyMuted) {
+        setAudioState(true, false);
+    }
+}
+
+document.addEventListener("click", unlockAutoAudio, { once: true });
+document.addEventListener("touchstart", unlockAutoAudio, { once: true });
+document.addEventListener("keydown", (e) => {
+    if (e.key !== "m" && e.key !== "M") {
+        unlockAutoAudio();
+    }
+}, { once: true });
+
+// ======================================
+// 5. MAIN ANIMATION LOOP
+// ======================================
+function loop(timestamp){
+    if (!lastFrameTime) lastFrameTime = timestamp;
+    const dt = Math.min(50, timestamp - lastFrameTime);
+    lastFrameTime = timestamp;
+
+    if (!timerPaused) {
+        programRemainingSeconds -= dt / 1000;
+        if (programRemainingSeconds <= 0) {
+            applyProgram(currentProgramIndex + 1);
+        }
+    }
+
+    const frameScale = dt / (1000 / 60);
+    const cycleDuration = 124.121212;
+    const deltaPhase = ((1.939393 * Math.PI) / (cycleDuration * 60)) ;
+
+    phase += deltaPhase;
+
+    const wave = Math.sin(phase);
+    const direction = wave >= 0 ? 1 : -1;
+    if(direction !== previousDirection){ sequenceDirection *= -1; }
+    previousDirection = direction;
+
+    const speed = Math.abs(wave);
+    const equivalentInterval = 242.42424 - speed * (242.42424 - 121.21212);
+    const baseStep = (30 / equivalentInterval) ;
+
+    const beatWave = Math.sin(2 * Math.PI * schumannHz * (timestamp / 1000));
+    const step = baseStep * (1 + pulseDepth * beatWave);
+
+    // 7.83 Hz upward white photonic shimmer
+    flashEl.style.opacity = Math.max(0, beatWave) * flashPeak;
+
+    if(direction > 0){ moveForward(step); } else { moveBackward(step); }
+
+    renderSphereGPU();
+    requestAnimationFrame(loop);
+}
+
+// ======================================
+// 6. KEYBOARD & 4-WAY MOBILE SWIPE CONTROLS
+// ======================================
+document.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") {
+        timerPaused = true;
+        applyProgram(currentProgramIndex + 1);
+        showProgramToast();
+    } else if (e.key === "ArrowLeft") {
+        timerPaused = true;
+        applyProgram(currentProgramIndex - 1);
+        showProgramToast();
+    } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        cycleFontMode(-1);
+        showProgramToast(fontModes[currentFontModeIndex].name);
+    } else if (e.key === "ArrowDown") {
+        e.preventDefault();
+        cycleFontMode(1);
+        showProgramToast(fontModes[currentFontModeIndex].name);
+    } else if (e.code === "Space") {
+        e.preventDefault();
+        timerPaused = !timerPaused;
+        showProgramToast();
+    }   else if (e.key === "m" || e.key === "M") {
+        e.preventDefault();
+         userManuallyMuted = isAudioPlaying;
+        toggleAudio528();
+    }
+
+});
+
+
+
+function enterFullscreen() {
+    if (!isAudioPlaying && !userManuallyMuted) {
+        setAudioState(true, false);
+    }
+    if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+        document.documentElement.requestFullscreen().catch(() => {});
+    }
+}
+  
+let swipeStartX = 0;
+let swipeStartY = 0;
+let isSwiping = false;
+let tapCount = 0;
+let tapTimer = null;
+const swipeThreshold = 35;
+
+window.addEventListener("touchstart", (e) => {
+    if (e.touches.length === 1) {
+        swipeStartX = e.touches[0].clientX;
+        swipeStartY = e.touches[0].clientY;
+        isSwiping = true;
+    }
+}, { passive: false });
+
+window.addEventListener("touchmove", (e) => {
+    if (!isSwiping) return;
+    e.preventDefault();
+}, { passive: false });
+
+window.addEventListener("touchend", (e) => {
+    if (!isSwiping || e.changedTouches.length === 0) return;
+    isSwiping = false;
+
+    const endX = e.changedTouches[0].clientX;
+    const endY = e.changedTouches[0].clientY;
+
+    const dx = endX - swipeStartX;
+    const dy = endY - swipeStartY;
+
+    // 1. Horizontal Swipe -> Change Color Program & Lock
+    if (Math.abs(dx) > swipeThreshold && Math.abs(dx) > Math.abs(dy)) {
+        timerPaused = true;
+        if (dx < 0) {
+            applyProgram(currentProgramIndex + 1);
+        } else {
+            applyProgram(currentProgramIndex - 1);
+        }
+        showProgramToast();
+        return;
+    }
+
+    // 2. Vertical Swipe -> Change Font / Light-Language Mode
+    if (Math.abs(dy) > swipeThreshold && Math.abs(dy) >= Math.abs(dx)) {
+        if (dy < 0) {
+            cycleFontMode(1);
+        } else {
+            cycleFontMode(-1);
+        }
+        showProgramToast(fontModes[currentFontModeIndex].name);
+        return;
+    }
+
+    // 3. Single / Double / Triple Tap Detection
+    if (Math.abs(dx) < 15 && Math.abs(dy) < 15) {
+        enterFullscreen();
+        tapCount++;
+        clearTimeout(tapTimer);
+
+        if (tapCount === 3) {
+            // Triple-Tap (3 quick taps) -> Toggle 528 Hz Audio ON/OFF
+            tapCount = 0;
+            userManuallyMuted = isAudioPlaying;
+            toggleAudio528();
+        } else {
+            tapTimer = setTimeout(() => {
+                if (tapCount === 2) {
+                    // Double-Tap (2 quick taps) -> Pause/Resume Program Timer
+                    timerPaused = !timerPaused;
+                    showProgramToast();
+                }
+                tapCount = 0;
+            }, 350);
+        }
+    }
+}, { passive: false });
+
+
+window.addEventListener("click", enterFullscreen, { once: true });
+
+window.addEventListener("load", ()=>{
+    keepScreenAwake();
+ setAudioState(true, false);
+    updateResponsiveSizing();
+    applyProgram(0);
+    createTopItem();
+    sphereItems[0].level = levelCount - 1;
+    phase = Math.PI;
+    renderSphereGPU();
+    requestAnimationFrame(loop);
+});
+
+let wakeLock = null;
+
+async function keepScreenAwake() {
+    try {
+        wakeLock = await navigator.wakeLock.request("screen");
+    } catch (err) {}
+}
+
+document.addEventListener("visibilitychange", async () => {
+    if (wakeLock !== null && document.visibilityState === "visible") {
+        await keepScreenAwake();
+    }
+});
+</script>
+
+</body>
+</html>
